@@ -1,0 +1,37 @@
+{
+  "name": "Java 25 + Spring Boot + Artemis",
+  "image": "mcr.microsoft.com/devcontainers/java:25-bookworm",
+  "postCreateCommand": "curl -fsSL https://archive.apache.org/dist/artemis/artemis/2.57.0/apache-artemis-2.57.0-bin.tar.gz -o /tmp/artemis.tar.gz && sudo mkdir -p /opt/artemis && sudo tar -xzf /tmp/artemis.tar.gz -C /opt/artemis --strip-components=1 && rm /tmp/artemis.tar.gz && /opt/artemis/bin/artemis create ~/artemis-broker --user admin --password admin --require-login --http-host 0.0.0.0 --relax-jolokia && sed -i 's|\\*://0.0.0.0\\*|*://*.app.github.dev*|g' ~/artemis-broker/etc/jolokia-access.xml",
+  "postStartCommand": "~/artemis-broker/bin/artemis-service start",
+  "forwardPorts": [8080, 8161, 61616],
+  "portsAttributes": {
+    "8080": {
+      "label": "Spring Boot API",
+      "onAutoForward": "notify",
+      "visibility": "public"
+    },
+    "8161": {
+      "label": "Artemis Web Console",
+      "onAutoForward": "notify",
+      "visibility": "private"
+    },
+    "61616": {
+      "label": "Artemis Broker (JMS)",
+      "onAutoForward": "silent"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "java.import.gradle.java.home": "/opt/java/openjdk"
+      },
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-spring-boot",
+        "vscjava.vscode-spring-initializr",
+        "humao.rest-client"
+      ]
+    }
+  },
+  "remoteUser": "vscode"
+}
