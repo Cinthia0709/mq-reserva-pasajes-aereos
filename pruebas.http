@@ -1,0 +1,82 @@
+### Enviar Reserva de Pasajes Aéreos a la cola MQ
+POST http://localhost:8080/reservas
+Content-Type: application/json
+
+{
+  "pasajeroPrincipal": "Cinthia Blanco",
+  "fechaReserva": "2026-12-03",
+  "aerolinea": "LATAM Airlines",
+  "pasajes": [
+    {
+      "numeroVuelo": "LA2041",
+      "origen": "Lima (LIM)",
+      "destino": "Cusco (CUZ)",
+      "asiento": "12A",
+      "precio": 145.50
+    },
+    {
+      "numeroVuelo": "LA2048",
+      "origen": "Cusco (CUZ)",
+      "destino": "Lima (LIM)",
+      "asiento": "14C",
+      "precio": 138.00
+    }
+  ]
+}
+
+### Reserva 2: Maricielo (Arequipa -> Lima con SKY)
+POST http://localhost:8080/reservas
+Content-Type: application/json
+
+{
+  "pasajeroPrincipal": "Maricielo",
+  "fechaReserva": "2026-12-04",
+  "aerolinea": "SKY Airline",
+  "pasajes": [
+    {
+      "numeroVuelo": "H25112",
+      "origen": "Arequipa (AQP)",
+      "destino": "Lima (LIM)",
+      "asiento": "08F",
+      "precio": 95.00
+    }
+  ]
+}
+
+### Reserva 3: Priscila (Arequipa -> Lima con SKY)
+POST http://localhost:8080/reservas
+Content-Type: application/json
+
+{
+  "pasajeroPrincipal": "Priscila",
+  "fechaReserva": "2026-12-04",
+  "aerolinea": "SKY Airline",
+  "pasajes": [
+    {
+      "numeroVuelo": "H25112",
+      "origen": "Arequipa (AQP)",
+      "destino": "Lima (LIM)",
+      "asiento": "08F",
+      "precio": 150.00
+    }
+  ]
+}
+
+### Reserva 3: Maria (Cuzco -> Lima con SKY)
+POST http://localhost:8080/reservas
+Content-Type: application/json
+
+{
+  "pasajeroPrincipal": "Maria",
+  "fechaReserva": "2026-12-04",
+  "aerolinea": "SKY Airline",
+  "pasajes": [
+    {
+      "numeroVuelo": "H25112",
+      "origen": "Arequipa (AQP)",
+      "destino": "Lima (LIM)",
+      "asiento": "08F",
+      "precio": 200.00
+    }
+  ]
+}
